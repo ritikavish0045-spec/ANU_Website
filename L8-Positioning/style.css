@@ -1,0 +1,55 @@
+body {
+  margin: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 1. FIXED - Navbar hamesha upar rahega */
+.navbar {
+  position: fixed; /* Screen se chipak gaya */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #8b5cf6; /* Purple */
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 1000; /* Sabse upar rahe */
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+/* 2. RELATIVE + ABSOLUTE - Badge lagane ke liye */
+.cart {
+  position: relative; /* Parent ban gaya */
+  font-size: 24px;
+}
+
+.badge {
+  position: absolute; /* Cart ke upar chipak gaya */
+  top: -8px;
+  right: -8px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Content ko navbar ke neeche dhakelne ke liye */
+.content {
+  padding: 80px 30px; /* upar 80px space di taaki navbar ke peeche na jaye */
+  line-height: 2;
+}
