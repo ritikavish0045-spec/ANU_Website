@@ -1,0 +1,42 @@
+body {
+  background: #ffeaa7;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 400px;
+}
+
+h1 {
+  color: #d63031;
+}
+
+#joke {
+  font-size: 18px;
+  margin: 20px 0;
+  color: #2d3436;
+}
+
+button {
+  background: #00b894;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #019874;
+}
