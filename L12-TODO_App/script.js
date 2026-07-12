@@ -3,53 +3,34 @@ const addBtn = document.getElementById('addBtn');
 const taskList = document.getElementById('taskList');
 
 let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+renderTasks();
 
-function saveTasks() {
+addBtn.addEventListener('click', () => {
+  const text = taskInput.value.trim();
+  if(text === '') return alert('Task khali nahi ho sakta');
+  tasks.push({text, completed: false});
+  taskInput.value = '';
+  update();
+});
+
+function update() {
   localStorage.setItem('tasks', JSON.stringify(tasks));
+  renderTasks();
 }
 
 function renderTasks() {
   taskList.innerHTML = '';
-  tasks.forEach((task, index) => {
+  tasks.forEach((task, i) => {
     const li = document.createElement('li');
-    if(task.completed) li.classList.add('completed');
-
+    li.className = task.completed? 'completed' : '';
     li.innerHTML = `
-      <input type="checkbox" ${task.completed? 'checked' : ''} onchange="toggleTask(${index})">
+      <input type="checkbox" ${task.completed? 'checked' : ''} onclick="toggle(${i})">
       <span>${task.text}</span>
-      <button class="delete-btn" onclick="deleteTask(${index})">X</button>
+      <button onclick="del(${i})">Delete</button>
     `;
     taskList.appendChild(li);
   });
 }
 
-function addTask() {
-  const taskText = taskInput.value.trim();
-  if(taskText === '') {
-    alert('Empty task nahi add hogi!');
-    return;
-  }
-  tasks.push({ text: taskText, completed: false });
-  taskInput.value = '';
-  saveTasks();
-  renderTasks();
-}
-
-function deleteTask(index) {
-  tasks.splice(index, 1);
-  saveTasks();
-  renderTasks();
-}
-
-function toggleTask(index) {
-  tasks[index].completed =!tasks[index].completed;
-  saveTasks();
-  renderTasks();
-}
-
-addBtn.addEventListener('click', addTask);
-taskInput.addEventListener('keypress', (e) => {
-  if(e.key === 'Enter') addTask();
-});
-
-renderTasks();
+function toggle(i){ tasks[i].completed =!tasks[i].completed; update(); }
+function del(i){ tasks.splice(i,1); update(); }

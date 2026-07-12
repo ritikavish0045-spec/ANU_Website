@@ -36,7 +36,6 @@ class Cat extends Animal {
 let d1 = new Dog("Sheru", "Bhow Bhow");
 d1.makeSound(); // Inherited method
 d1.fetch();     // Dog ka apna method
-
 console.log("---");
 
 let c1 = new Cat("Miu", "Meow");
